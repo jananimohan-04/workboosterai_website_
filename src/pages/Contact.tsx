@@ -207,12 +207,16 @@ const Contact = () => {
 
                 <div className="space-y-6">
                   <motion.div
-                    whileHover={{ x: 5 }}
-                    className="flex items-start space-x-4"
+                    whileHover={{ x: 10, scale: 1.02 }}
+                    className="flex items-start space-x-4 hover:shadow-glow rounded-lg p-3 -ml-3 transition-all duration-300"
                   >
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Mail className="text-primary" size={24} />
-                    </div>
+                    <motion.div 
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                      className="w-12 h-12 bg-gradient-to-br from-gradient-blue/20 to-gradient-pink/20 rounded-lg flex items-center justify-center flex-shrink-0 hover:gradient-logo hover:shadow-glow transition-all duration-500"
+                    >
+                      <Mail className="text-transparent bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text" size={24} />
+                    </motion.div>
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
                       <p className="text-muted-foreground">hello@workbooster.ai</p>
@@ -220,12 +224,16 @@ const Contact = () => {
                   </motion.div>
 
                   <motion.div
-                    whileHover={{ x: 5 }}
-                    className="flex items-start space-x-4"
+                    whileHover={{ x: 10, scale: 1.02 }}
+                    className="flex items-start space-x-4 hover:shadow-glow rounded-lg p-3 -ml-3 transition-all duration-300"
                   >
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Phone className="text-primary" size={24} />
-                    </div>
+                    <motion.div 
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                      className="w-12 h-12 bg-gradient-to-br from-gradient-pink/20 to-gradient-slate/20 rounded-lg flex items-center justify-center flex-shrink-0 hover:gradient-logo hover:shadow-glow transition-all duration-500"
+                    >
+                      <Phone className="text-transparent bg-gradient-to-r from-gradient-pink to-gradient-slate bg-clip-text" size={24} />
+                    </motion.div>
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
                       <p className="text-muted-foreground">+1 (555) 123-4567</p>
@@ -233,12 +241,16 @@ const Contact = () => {
                   </motion.div>
 
                   <motion.div
-                    whileHover={{ x: 5 }}
-                    className="flex items-start space-x-4"
+                    whileHover={{ x: 10, scale: 1.02 }}
+                    className="flex items-start space-x-4 hover:shadow-glow rounded-lg p-3 -ml-3 transition-all duration-300"
                   >
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <MapPin className="text-primary" size={24} />
-                    </div>
+                    <motion.div 
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                      className="w-12 h-12 bg-gradient-to-br from-gradient-slate/20 to-gradient-blue/20 rounded-lg flex items-center justify-center flex-shrink-0 hover:gradient-logo hover:shadow-glow transition-all duration-500"
+                    >
+                      <MapPin className="text-transparent bg-gradient-to-r from-gradient-slate to-gradient-blue bg-clip-text" size={24} />
+                    </motion.div>
                     <div>
                       <h3 className="font-semibold mb-1">Location</h3>
                       <p className="text-muted-foreground">San Francisco, CA</p>

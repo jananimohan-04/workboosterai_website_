@@ -17,8 +17,12 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 220 26% 14%;
 
-    --primary: 217 91% 60%;
+    /* Logo gradient colors */
+    --primary: 228 95% 64%;
     --primary-foreground: 0 0% 100%;
+    --gradient-blue: 228 95% 64%;
+    --gradient-pink: 338 40% 50%;
+    --gradient-slate: 213 33% 48%;
 
     --secondary: 220 14% 96%;
     --secondary-foreground: 220 26% 14%;
@@ -27,19 +31,19 @@ All colors MUST be HSL.
     --muted-foreground: 220 9% 46%;
 
     --accent: 220 14% 96%;
-    --accent-foreground: 217 91% 60%;
+    --accent-foreground: 228 95% 64%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 217 91% 60%;
+    --ring: 228 95% 64%;
 
     --radius: 0.75rem;
 
     /* Custom design system tokens */
-    --hero-gradient-start: 217 100% 97%;
+    --hero-gradient-start: 228 100% 97%;
     --hero-gradient-end: 0 0% 100%;
     
     --section-light: 220 14% 98%;
@@ -89,7 +93,22 @@ All colors MUST be HSL.
   }
   
   .gradient-cta {
-    background: linear-gradient(135deg, hsl(217 91% 60% / 0.1), hsl(217 91% 70% / 0.05));
+    background: linear-gradient(135deg, hsl(var(--gradient-blue) / 0.1), hsl(var(--gradient-pink) / 0.05));
+  }
+  
+  .gradient-logo {
+    background: linear-gradient(135deg, hsl(var(--gradient-blue)), hsl(var(--gradient-pink)), hsl(var(--gradient-slate)));
+  }
+  
+  .gradient-icon {
+    background: linear-gradient(135deg, hsl(var(--gradient-blue)), hsl(var(--gradient-pink)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-border {
+    border-image: linear-gradient(135deg, hsl(var(--gradient-blue)), hsl(var(--gradient-pink)), hsl(var(--gradient-slate))) 1;
   }
   
   .shadow-card {
@@ -99,6 +118,33 @@ All colors MUST be HSL.
   .shadow-card-hover {
     box-shadow: var(--shadow-lg);
   }
+  
+  .shadow-glow {
+    box-shadow: 0 0 30px hsl(var(--gradient-blue) / 0.3);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, hsl(var(--gradient-blue)), hsl(var(--gradient-pink)));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, hsl(var(--gradient-pink)), hsl(var(--gradient-slate)));
 }
 
 @layer base {

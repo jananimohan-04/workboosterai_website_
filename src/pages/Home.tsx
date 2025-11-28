@@ -211,9 +211,9 @@ const Home = () => {
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.3, delay: index * 0.1 }}
-                      className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300"
+                      className="w-12 h-12 bg-gradient-to-br from-gradient-blue/10 via-gradient-pink/10 to-gradient-slate/10 rounded-lg flex items-center justify-center group-hover:gradient-logo group-hover:scale-110 group-hover:shadow-glow transition-all duration-500"
                     >
-                      <service.icon className="text-primary group-hover:text-primary-foreground transition-colors" size={24} />
+                      <service.icon className="text-transparent bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text group-hover:text-primary-foreground transition-all duration-300" size={24} />
                     </motion.div>
                     <h3 className="text-xl font-semibold">{service.title}</h3>
                     <p className="text-muted-foreground">{service.description}</p>
@@ -238,13 +238,20 @@ const Home = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {benefits.map((benefit, index) => (
               <AnimatedSection key={benefit.title} delay={index * 0.12} animation="slide-right">
-                <div className="text-center space-y-3 p-6">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                    <benefit.icon className="text-primary" size={32} />
-                  </div>
+                <motion.div 
+                  whileHover={{ scale: 1.05 }}
+                  className="text-center space-y-3 p-6 hover:shadow-glow transition-all duration-300 rounded-lg"
+                >
+                  <motion.div 
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                    className="w-16 h-16 bg-gradient-to-br from-gradient-blue/20 via-gradient-pink/20 to-gradient-slate/20 rounded-full flex items-center justify-center mx-auto hover:shadow-glow"
+                  >
+                    <benefit.icon className="text-transparent bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text" size={32} />
+                  </motion.div>
                   <h3 className="text-lg font-semibold">{benefit.title}</h3>
                   <p className="text-muted-foreground text-sm">{benefit.description}</p>
-                </div>
+                </motion.div>
               </AnimatedSection>
             ))}
           </div>
@@ -264,33 +271,35 @@ const Home = () => {
           <div className="grid md:grid-cols-3 gap-6">
             {caseStudies.map((study, index) => (
               <AnimatedSection key={study.title} delay={index * 0.15}>
-                <Card className="h-full hover:shadow-card-hover transition-all duration-300 hover:border-primary border-2">
-                  <CardContent className="p-6 space-y-4">
-                    <h3 className="text-xl font-semibold">{study.title}</h3>
-                    <div className="space-y-2">
-                      <p className="text-sm text-muted-foreground">
-                        <span className="font-medium text-destructive">Problem:</span> {study.problem}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        <span className="font-medium text-primary">Solution:</span> {study.solution}
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t">
-                      <div>
-                        <p className="text-2xl font-bold text-primary">
-                          <Counter end={study.timeSaved} suffix="%" />
+                <motion.div whileHover={{ y: -8 }}>
+                  <Card className="h-full hover:shadow-glow transition-all duration-500 border-2 hover:border-transparent hover:bg-gradient-to-br hover:from-gradient-blue/5 hover:to-gradient-pink/5 group">
+                    <CardContent className="p-6 space-y-4">
+                      <h3 className="text-xl font-semibold group-hover:gradient-icon transition-all duration-300">{study.title}</h3>
+                      <div className="space-y-2">
+                        <p className="text-sm text-muted-foreground">
+                          <span className="font-medium text-destructive">Problem:</span> {study.problem}
                         </p>
-                        <p className="text-xs text-muted-foreground">Time Saved</p>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold text-primary">
-                          <Counter end={study.workReduced} suffix="%" />
+                        <p className="text-sm text-muted-foreground">
+                          <span className="font-medium bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text text-transparent">Solution:</span> {study.solution}
                         </p>
-                        <p className="text-xs text-muted-foreground">Work Reduced</p>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gradient-blue/20">
+                        <div>
+                          <p className="text-2xl font-bold bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text text-transparent">
+                            <Counter end={study.timeSaved} suffix="%" />
+                          </p>
+                          <p className="text-xs text-muted-foreground">Time Saved</p>
+                        </div>
+                        <div>
+                          <p className="text-2xl font-bold bg-gradient-to-r from-gradient-pink to-gradient-slate bg-clip-text text-transparent">
+                            <Counter end={study.workReduced} suffix="%" />
+                          </p>
+                          <p className="text-xs text-muted-foreground">Work Reduced</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               </AnimatedSection>
             ))}
           </div>
