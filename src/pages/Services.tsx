@@ -171,13 +171,22 @@ const Services = () => {
                       </ul>
                     </div>
 
-                    <div>
+                     <div>
                       <h3 className="font-semibold mb-3">Tools Used</h3>
                       <div className="flex flex-wrap gap-2">
                         {service.tools.map((tool) => (
-                          <Badge key={tool} variant="secondary">
-                            {tool}
-                          </Badge>
+                          <motion.div
+                            key={tool}
+                            whileHover={{ scale: 1.1, y: -2 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <Badge 
+                              variant="secondary"
+                              className="hover:gradient-logo hover:text-primary-foreground hover:shadow-glow transition-all duration-300 cursor-default"
+                            >
+                              {tool}
+                            </Badge>
+                          </motion.div>
                         ))}
                       </div>
                     </div>

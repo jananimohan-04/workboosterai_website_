@@ -114,33 +114,42 @@ const Projects = () => {
                       <div className="pt-4 border-t space-y-3">
                         <p className="text-xs font-semibold text-muted-foreground">IMPACT METRICS</p>
                         <div className="grid grid-cols-3 gap-2">
-                          <div className="text-center">
+                          <motion.div 
+                            whileHover={{ scale: 1.1 }}
+                            className="text-center"
+                          >
                             <div className="flex items-center justify-center mb-1">
-                              <Clock className="text-primary" size={16} />
+                              <Clock className="text-transparent bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text" size={16} />
                             </div>
-                            <p className="text-2xl font-bold text-primary">
+                            <p className="text-2xl font-bold bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text text-transparent">
                               <Counter end={project.timeSaved} suffix="%" />
                             </p>
                             <p className="text-xs text-muted-foreground">Time Saved</p>
-                          </div>
-                          <div className="text-center">
+                          </motion.div>
+                          <motion.div 
+                            whileHover={{ scale: 1.1 }}
+                            className="text-center"
+                          >
                             <div className="flex items-center justify-center mb-1">
-                              <TrendingUp className="text-primary" size={16} />
+                              <TrendingUp className="text-transparent bg-gradient-to-r from-gradient-pink to-gradient-slate bg-clip-text" size={16} />
                             </div>
-                            <p className="text-2xl font-bold text-primary">
+                            <p className="text-2xl font-bold bg-gradient-to-r from-gradient-pink to-gradient-slate bg-clip-text text-transparent">
                               <Counter end={project.workReduced} suffix="%" />
                             </p>
                             <p className="text-xs text-muted-foreground">Work Reduced</p>
-                          </div>
-                          <div className="text-center">
+                          </motion.div>
+                          <motion.div 
+                            whileHover={{ scale: 1.1 }}
+                            className="text-center"
+                          >
                             <div className="flex items-center justify-center mb-1">
-                              <DollarSign className="text-primary" size={16} />
+                              <DollarSign className="text-transparent bg-gradient-to-r from-gradient-slate to-gradient-blue bg-clip-text" size={16} />
                             </div>
-                            <p className="text-2xl font-bold text-primary">
+                            <p className="text-2xl font-bold bg-gradient-to-r from-gradient-slate to-gradient-blue bg-clip-text text-transparent">
                               <Counter end={project.costReduction} suffix="%" />
                             </p>
                             <p className="text-xs text-muted-foreground">Cost Cut</p>
-                          </div>
+                          </motion.div>
                         </div>
                       </div>
                     </CardContent>

@@ -48,6 +48,9 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         'section-light': 'hsl(var(--section-light))',
+        'gradient-blue': 'hsl(var(--gradient-blue))',
+        'gradient-pink': 'hsl(var(--gradient-pink))',
+        'gradient-slate': 'hsl(var(--gradient-slate))',
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -132,15 +132,16 @@ const About = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {values.map((value, index) => (
               <AnimatedSection key={value.title} delay={index * 0.12}>
-                <Card className="h-full text-center hover:shadow-card-hover transition-all duration-300 hover:-translate-y-2 group">
+                <Card className="h-full text-center hover:shadow-glow transition-all duration-500 hover:-translate-y-3 group border-2 hover:border-transparent">
                   <CardContent className="p-6 space-y-4">
                     <motion.div
-                      whileHover={{ scale: 1.08 }}
-                      className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto group-hover:bg-primary transition-colors"
+                      whileHover={{ scale: 1.15, rotate: 360 }}
+                      transition={{ duration: 0.6 }}
+                      className="w-16 h-16 bg-gradient-to-br from-gradient-blue/20 via-gradient-pink/20 to-gradient-slate/20 rounded-full flex items-center justify-center mx-auto group-hover:gradient-logo group-hover:shadow-glow transition-all duration-500"
                     >
-                      <value.icon className="text-primary group-hover:text-primary-foreground transition-colors" size={32} />
+                      <value.icon className="text-transparent bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text group-hover:text-primary-foreground transition-all duration-300" size={32} />
                     </motion.div>
-                    <h3 className="text-xl font-semibold">{value.title}</h3>
+                    <h3 className="text-xl font-semibold group-hover:gradient-icon transition-all duration-300">{value.title}</h3>
                     <p className="text-muted-foreground text-sm">{value.description}</p>
                   </CardContent>
                 </Card>
@@ -173,24 +174,30 @@ const About = () => {
             <div className="space-y-12">
               {timeline.map((item, index) => (
                 <AnimatedSection key={item.year} delay={index * 0.15} animation="slide-left">
-                  <div className="relative flex items-start gap-6">
+                  <motion.div 
+                    whileHover={{ scale: 1.02 }}
+                    className="relative flex items-start gap-6"
+                  >
                     <div className="hidden md:flex flex-col items-center">
-                      <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-primary-foreground font-bold z-10">
+                      <motion.div 
+                        whileHover={{ scale: 1.1 }}
+                        className="w-16 h-16 gradient-logo rounded-full flex items-center justify-center text-primary-foreground font-bold z-10 shadow-glow"
+                      >
                         {item.year}
-                      </div>
+                      </motion.div>
                     </div>
-                    <Card className="flex-1 hover:shadow-card-hover transition-shadow">
+                    <Card className="flex-1 hover:shadow-glow transition-all duration-500 hover:border-transparent border-2 group">
                       <CardContent className="p-6">
                         <div className="md:hidden mb-2">
-                          <span className="inline-block px-3 py-1 bg-primary text-primary-foreground rounded-full text-sm font-semibold">
+                          <span className="inline-block px-3 py-1 gradient-logo text-primary-foreground rounded-full text-sm font-semibold shadow-glow">
                             {item.year}
                           </span>
                         </div>
-                        <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                        <h3 className="text-xl font-semibold mb-2 group-hover:gradient-icon transition-all duration-300">{item.title}</h3>
                         <p className="text-muted-foreground">{item.description}</p>
                       </CardContent>
                     </Card>
-                  </div>
+                  </motion.div>
                 </AnimatedSection>
               ))}
             </div>
