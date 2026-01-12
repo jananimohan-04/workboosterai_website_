@@ -3,23 +3,23 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/logo.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
   const navItems = [
-    { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
-    { name: "About", path: "/about" },
-    { name: "Projects", path: "/projects" },
-    { name: "Contact", path: "/contact" },
+    { name: "Products", path: "/services" },
+    { name: "Solutions", path: "/about" },
+    { name: "Customers", path: "/projects" },
+    { name: "Our Story", path: "/our-story" },
   ];
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <motion.nav 
+    <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
@@ -28,58 +28,41 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <motion.div 
-              whileHover={{ scale: 1.1, rotate: 360 }}
-              transition={{ duration: 0.5 }}
-              className="w-8 h-8 gradient-logo rounded-lg flex items-center justify-center shadow-glow"
-            >
-              <span className="text-primary-foreground font-bold text-lg">W</span>
-            </motion.div>
-            <span className="font-bold text-xl bg-gradient-to-r from-gradient-blue via-gradient-pink to-gradient-slate bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
-              WorkBooster AI
+          <Link to="/" className="flex items-center space-x-3 group">
+            <div className="w-10 h-10 flex items-center justify-center">
+              <img src={logo} alt="WorkBooster AI" className="w-full h-full object-contain" />
+            </div>
+            <span className="font-bold text-2xl text-gray-900 tracking-tight">
+              WorkBooster<span className="text-[#3c59e7]">AI</span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className="text-sm font-medium transition-all duration-300 hover:scale-110 relative group"
+                className={`text-[15px] font-semibold transition-colors duration-200 ${isActive(item.path) ? "text-[#3c59e7]" : "text-gray-700 hover:text-[#3c59e7]"
+                  }`}
               >
-                <span className={isActive(item.path) ? "gradient-icon" : "text-foreground group-hover:gradient-icon"}>
-                  {item.name}
-                </span>
-                {isActive(item.path) && (
-                  <motion.div
-                    layoutId="activeNav"
-                    className="absolute -bottom-[21px] left-0 right-0 h-0.5 gradient-logo shadow-glow"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-                {!isActive(item.path) && (
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-gradient-blue to-gradient-pink transition-all duration-300 group-hover:w-full"></span>
-                )}
+                {item.name}
               </Link>
             ))}
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button asChild>
-                <Link to="/contact">Get Started</Link>
-              </Button>
-            </motion.div>
+            <Button className="bg-[#e02b20] hover:bg-[#c0251b] text-white px-6 rounded-sm font-bold text-sm h-10" asChild>
+              <Link to="/contact">CONTACT US</Link>
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            className="md:hidden p-2 text-transparent bg-gradient-to-r from-gradient-blue to-gradient-pink bg-clip-text"
+            className="md:hidden p-2 text-gray-600"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={24} className="text-foreground" /> : <Menu size={24} className="text-foreground" />}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </motion.button>
         </div>
 
@@ -104,11 +87,10 @@ const Navigation = () => {
                     <Link
                       to={item.path}
                       onClick={() => setIsOpen(false)}
-                      className={`block py-2 px-4 rounded-lg transition-all duration-300 hover:scale-105 ${
-                        isActive(item.path)
-                          ? "gradient-logo text-primary-foreground shadow-glow"
-                          : "text-foreground hover:bg-gradient-to-r hover:from-gradient-blue/10 hover:to-gradient-pink/10"
-                      }`}
+                      className={`block py-2 px-4 rounded-lg transition-all duration-300 ${isActive(item.path)
+                          ? "bg-[#3c59e7]/10 text-[#3c59e7]"
+                          : "text-foreground hover:bg-gray-100"
+                        }`}
                     >
                       {item.name}
                     </Link>
@@ -119,9 +101,9 @@ const Navigation = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
                 >
-                  <Button asChild className="w-full">
+                  <Button asChild className="w-full bg-[#e02b20] hover:bg-[#c0251b] rounded-sm">
                     <Link to="/contact" onClick={() => setIsOpen(false)}>
-                      Get Started
+                      Contact Us
                     </Link>
                   </Button>
                 </motion.div>

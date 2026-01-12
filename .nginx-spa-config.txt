@@ -1,0 +1,27 @@
+# Add this to your Nginx server block configuration
+# This ensures all routes are handled by React Router
+
+location / {
+    root /path/to/your/dist;  # Update this to your actual dist folder path
+    index index.html;
+    try_files $uri $uri/ /index.html;
+}
+
+# Example full server block:
+server {
+    listen 80;
+    server_name workboosterai.com www.workboosterai.com;  # Update with your domain
+    
+    root /var/www/wbwb/dist;  # Update this path
+    index index.html;
+    
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+    
+    # Optional: Cache static assets
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}

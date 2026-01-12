@@ -70,7 +70,7 @@ const Contact = () => {
                         <Label htmlFor="name">Full Name</Label>
                         <Input
                           id="name"
-                          placeholder="John Doe"
+                          placeholder="Your Name"
                           required
                           className="mt-2 focus:ring-2 focus:ring-primary"
                         />
@@ -85,7 +85,7 @@ const Contact = () => {
                         <Input
                           id="email"
                           type="email"
-                          placeholder="john@company.com"
+                          placeholder="Your Email"
                           required
                           className="mt-2 focus:ring-2 focus:ring-primary"
                         />
@@ -100,7 +100,7 @@ const Contact = () => {
                         <Input
                           id="phone"
                           type="tel"
-                          placeholder="+1 (555) 123-4567"
+                          placeholder="Your Phone Number"
                           className="mt-2 focus:ring-2 focus:ring-primary"
                         />
                       </motion.div>
@@ -138,9 +138,9 @@ const Contact = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 }}
                       >
-                        <Button 
-                          type="submit" 
-                          size="lg" 
+                        <Button
+                          type="submit"
+                          size="lg"
                           className="w-full hover:scale-105 transition-transform"
                         >
                           Send Message
@@ -210,7 +210,7 @@ const Contact = () => {
                     whileHover={{ x: 10, scale: 1.02 }}
                     className="flex items-start space-x-4 hover:shadow-glow rounded-lg p-3 -ml-3 transition-all duration-300"
                   >
-                    <motion.div 
+                    <motion.div
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                       className="w-12 h-12 bg-gradient-to-br from-gradient-blue/20 to-gradient-pink/20 rounded-lg flex items-center justify-center flex-shrink-0 hover:gradient-logo hover:shadow-glow transition-all duration-500"
@@ -219,7 +219,7 @@ const Contact = () => {
                     </motion.div>
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
-                      <p className="text-muted-foreground">hello@workbooster.ai</p>
+                      <p className="text-muted-foreground">sales@workboosterai.com</p>
                     </div>
                   </motion.div>
 
@@ -227,7 +227,7 @@ const Contact = () => {
                     whileHover={{ x: 10, scale: 1.02 }}
                     className="flex items-start space-x-4 hover:shadow-glow rounded-lg p-3 -ml-3 transition-all duration-300"
                   >
-                    <motion.div 
+                    <motion.div
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                       className="w-12 h-12 bg-gradient-to-br from-gradient-pink/20 to-gradient-slate/20 rounded-lg flex items-center justify-center flex-shrink-0 hover:gradient-logo hover:shadow-glow transition-all duration-500"
@@ -236,7 +236,7 @@ const Contact = () => {
                     </motion.div>
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
-                      <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                      <p className="text-muted-foreground">+91 8122784236</p>
                     </div>
                   </motion.div>
 
@@ -244,7 +244,7 @@ const Contact = () => {
                     whileHover={{ x: 10, scale: 1.02 }}
                     className="flex items-start space-x-4 hover:shadow-glow rounded-lg p-3 -ml-3 transition-all duration-300"
                   >
-                    <motion.div 
+                    <motion.div
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                       className="w-12 h-12 bg-gradient-to-br from-gradient-slate/20 to-gradient-blue/20 rounded-lg flex items-center justify-center flex-shrink-0 hover:gradient-logo hover:shadow-glow transition-all duration-500"
@@ -253,7 +253,7 @@ const Contact = () => {
                     </motion.div>
                     <div>
                       <h3 className="font-semibold mb-1">Location</h3>
-                      <p className="text-muted-foreground">San Francisco, CA</p>
+                      <p className="text-muted-foreground">chennai, India</p>
                     </div>
                   </motion.div>
                 </div>
@@ -282,7 +282,7 @@ const Contact = () => {
               Join hundreds of businesses already saving time and scaling with our AI solutions.
             </p>
             <Button size="lg" variant="outline" asChild>
-              <Link to="/projects">View Our Work</Link>
+              <Link to="/services">View Our Work</Link>
             </Button>
           </AnimatedSection>
         </div>
