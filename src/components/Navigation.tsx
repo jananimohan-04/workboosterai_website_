@@ -10,9 +10,9 @@ const Navigation = () => {
   const location = useLocation();
 
   const navItems = [
-    { name: "Products", path: "/services" },
-    { name: "Solutions", path: "/about" },
-    { name: "Customers", path: "/projects" },
+    { name: "Products", path: "/#products" },
+
+
     { name: "Our Story", path: "/our-story" },
   ];
 
@@ -28,7 +28,11 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 group">
+          <Link
+            to="/"
+            className="flex items-center space-x-3 group"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
             <div className="w-10 h-10 flex items-center justify-center">
               <img src={logo} alt="WorkBooster AI" className="w-full h-full object-contain" />
             </div>
@@ -88,8 +92,8 @@ const Navigation = () => {
                       to={item.path}
                       onClick={() => setIsOpen(false)}
                       className={`block py-2 px-4 rounded-lg transition-all duration-300 ${isActive(item.path)
-                          ? "bg-[#3c59e7]/10 text-[#3c59e7]"
-                          : "text-foreground hover:bg-gray-100"
+                        ? "bg-[#3c59e7]/10 text-[#3c59e7]"
+                        : "text-foreground hover:bg-gray-100"
                         }`}
                     >
                       {item.name}

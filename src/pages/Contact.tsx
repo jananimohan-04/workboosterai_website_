@@ -282,7 +282,7 @@ const Contact = () => {
               Join hundreds of businesses already saving time and scaling with our AI solutions.
             </p>
             <Button size="lg" variant="outline" asChild>
-              <Link to="/services">View Our Work</Link>
+              <Link to="/#products">View Our Work</Link>
             </Button>
           </AnimatedSection>
         </div>
