@@ -69,8 +69,8 @@ const OurStory = () => {
             date: "February 2026",
             title: "CustomsFlowAI – 4S Logistics",
             description: "AI-powered customs clearance and workflow automation platform connecting brokers, operations teams, and customers in one intelligent system.",
-            link: "https://customsflow.workboosterai.com",
-            linkLabel: "customsflow.workboosterai.com",
+            link: "https://beta.customsflowai.in",
+            linkLabel: "beta.customsflowai.in",
         },
     ];
 

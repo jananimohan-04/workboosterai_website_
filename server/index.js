@@ -53,7 +53,7 @@ const pool = new pg.Pool({
     port: 5432,
     user: 'sql_developer',
     password: 'Dev@123',
-    database: 'carrear_wb',
+    database: 'dhi',
     options: '-c search_path=public',
 });
 
@@ -62,12 +62,24 @@ pool.connect((err, client, release) => {
     if (err) {
         console.error('Error connecting to database:', err.message);
     } else {
-        console.log('✅ Connected to PostgreSQL database: carrear_wb');
+        console.log('✅ Connected to PostgreSQL database: dhi');
         release();
     }
 });
 
 // API Routes
+
+// URL rewriting middleware to handle Nginx proxy prefix stripping
+app.use((req, res, next) => {
+    if (!req.url.startsWith('/api') && (
+        req.url.startsWith('/leads') || 
+        req.url.startsWith('/careers') || 
+        req.url.startsWith('/health')
+    )) {
+        req.url = '/api' + req.url;
+    }
+    next();
+});
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -294,6 +306,347 @@ app.delete('/api/careers/applications/:id', async (req, res) => {
             message: 'Failed to delete application',
             error: error.message
         });
+    }
+});
+
+// ==========================================
+// AI AUTOMATION AUDIT LEADS ENDPOINTS
+// ==========================================
+
+// Submit AI Automation Audit Lead
+app.post('/api/leads/submit', async (req, res) => {
+    try {
+        const {
+            fullName,
+            companyName,
+            mobileNumber,
+            employeeCount,
+            monthlyRevenue,
+            repetitiveProcess,
+            hoursSpent,
+            willingToInvest,
+            processDescription,
+            utmSource,
+            utmMedium,
+            utmCampaign,
+            landingPageUrl
+        } = req.body;
+
+        // Basic validation
+        if (!fullName || !companyName || !mobileNumber || !employeeCount || !repetitiveProcess || !willingToInvest) {
+            return res.status(400).json({ success: false, message: 'All required fields must be filled' });
+        }
+
+        // Get IP Address
+        const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '';
+
+        const query = `
+            INSERT INTO public.automation_leads 
+            (full_name, company_name, mobile_number, employee_count, monthly_revenue, repetitive_process, hours_spent, willing_to_invest, process_description, status, ip_address, utm_source, utm_medium, utm_campaign, landing_page_url)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+            RETURNING id, created_at;
+        `;
+
+        const values = [
+            fullName,
+            companyName,
+            mobileNumber,
+            employeeCount,
+            monthlyRevenue || 'N/A',
+            repetitiveProcess,
+            hoursSpent || 'N/A',
+            willingToInvest,
+            processDescription || 'N/A',
+            'New',
+            ipAddress,
+            utmSource || null,
+            utmMedium || null,
+            utmCampaign || null,
+            landingPageUrl || null
+        ];
+
+        const result = await pool.query(query, values);
+        const newLeadId = result.rows[0].id;
+
+        console.log(`✅ New Lead Submitted (ID: ${newLeadId}): ${fullName} from ${companyName}`);
+
+        // --- Notifications ---
+        
+        // 1. Email Notification Simulation (sales@workbooster.ai)
+        console.log(`📧 [EMAIL NOTIFICATION SENT to sales@workbooster.ai]`);
+        console.log(`   Subject: New AI Automation Audit Lead - ${companyName}`);
+        console.log(`   Lead Details:`);
+        console.log(`   - Name: ${fullName}`);
+        console.log(`   - Mobile: ${mobileNumber}`);
+        console.log(`   - Repetitive Process: ${repetitiveProcess} (${hoursSpent}/week)`);
+        console.log(`   - Willing to Invest: ${willingToInvest}`);
+        console.log(`   - Description: ${processDescription}`);
+
+        // 2. WhatsApp Notification Simulation
+        console.log(`💬 [WHATSAPP NOTIFICATION SENT TO SALES TEAM]`);
+        console.log(`   Message: 🔥 New Lead! ${fullName} from ${companyName} (${mobileNumber}) wants an AI Audit for ${repetitiveProcess}. Willing to invest: ${willingToInvest}.`);
+
+        res.status(201).json({
+            success: true,
+            message: 'Lead submitted successfully!',
+            data: {
+                id: newLeadId,
+                created_at: result.rows[0].created_at
+            }
+        });
+
+    } catch (error) {
+        console.error('Error submitting lead:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to submit lead. Please try again.',
+            error: error.message
+        });
+    }
+});
+
+// Get all AI Automation Leads (with search & status filters)
+app.get('/api/leads/list', async (req, res) => {
+    try {
+        const { search, status } = req.query;
+        let query = 'SELECT * FROM public.automation_leads';
+        const values = [];
+        const conditions = [];
+
+        if (search) {
+            values.push(`%${search}%`);
+            conditions.push(`(full_name ILIKE $${values.length} OR company_name ILIKE $${values.length} OR mobile_number ILIKE $${values.length})`);
+        }
+
+        if (status) {
+            values.push(status);
+            conditions.push(`status = $${values.length}`);
+        }
+
+        if (conditions.length > 0) {
+            query += ' WHERE ' + conditions.join(' AND ');
+        }
+
+        query += ' ORDER BY created_at DESC';
+
+        const result = await pool.query(query, values);
+        res.json({
+            success: true,
+            data: result.rows
+        });
+    } catch (error) {
+        console.error('Error fetching leads:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to fetch leads',
+            error: error.message
+        });
+    }
+});
+
+// Update AI Lead Status
+app.patch('/api/leads/:id/status', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+
+        if (!status) {
+            return res.status(400).json({ success: false, message: 'Status is required' });
+        }
+
+        const query = 'UPDATE public.automation_leads SET status = $1 WHERE id = $2 RETURNING *';
+        const result = await pool.query(query, [status, id]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Lead not found' });
+        }
+
+        res.json({
+            success: true,
+            message: 'Lead status updated successfully',
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error updating lead status:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to update lead status',
+            error: error.message
+        });
+    }
+});
+
+// Delete AI Lead
+app.delete('/api/leads/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const query = 'DELETE FROM public.automation_leads WHERE id = $1 RETURNING *';
+        const result = await pool.query(query, [id]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Lead not found' });
+        }
+
+        res.json({
+            success: true,
+            message: 'Lead deleted successfully'
+        });
+    } catch (error) {
+        console.error('Error deleting lead:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to delete lead',
+            error: error.message
+        });
+    }
+});
+
+// Update Lead Details
+app.patch('/api/leads/:id/details', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const {
+            fullName,
+            companyName,
+            mobileNumber,
+            employeeCount,
+            monthlyRevenue,
+            repetitiveProcess,
+            hoursSpent,
+            willingToInvest,
+            processDescription
+        } = req.body;
+
+        const query = `
+            UPDATE public.automation_leads 
+            SET full_name = $1, company_name = $2, mobile_number = $3, 
+                employee_count = $4, monthly_revenue = $5, repetitive_process = $6, 
+                hours_spent = $7, willing_to_invest = $8, process_description = $9
+            WHERE id = $10 
+            RETURNING *;
+        `;
+        const values = [
+            fullName, companyName, mobileNumber, 
+            employeeCount, monthlyRevenue, repetitiveProcess, 
+            hoursSpent, willingToInvest, processDescription,
+            id
+        ];
+
+        const result = await pool.query(query, values);
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Lead not found' });
+        }
+
+        res.json({
+            success: true,
+            message: 'Lead details updated successfully',
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error updating lead details:', error);
+        res.status(500).json({ success: false, message: 'Failed to update lead details', error: error.message });
+    }
+});
+
+// Assign Lead
+app.patch('/api/leads/:id/assign', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { assignedTo } = req.body;
+
+        const query = 'UPDATE public.automation_leads SET assigned_to = $1 WHERE id = $2 RETURNING *';
+        const result = await pool.query(query, [assignedTo || 'Unassigned', id]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Lead not found' });
+        }
+
+        res.json({
+            success: true,
+            message: 'Lead assignment updated',
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error assigning lead:', error);
+        res.status(500).json({ success: false, message: 'Failed to assign lead', error: error.message });
+    }
+});
+
+// Update Followup Info
+app.patch('/api/leads/:id/followup', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { nextFollowupDate, followupNotes, reminderStatus } = req.body;
+
+        const query = `
+            UPDATE public.automation_leads 
+            SET next_followup_date = $1, followup_notes = $2, reminder_status = $3
+            WHERE id = $4 
+            RETURNING *;
+        `;
+        const result = await pool.query(query, [
+            nextFollowupDate || null, 
+            followupNotes || null, 
+            reminderStatus || 'Pending', 
+            id
+        ]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Lead not found' });
+        }
+
+        res.json({
+            success: true,
+            message: 'Lead follow-up updated',
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error updating follow-up:', error);
+        res.status(500).json({ success: false, message: 'Failed to update follow-up', error: error.message });
+    }
+});
+
+// Add Lead Activity Log
+app.post('/api/leads/:id/activities', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { type, note } = req.body;
+
+        if (!type || !note) {
+            return res.status(400).json({ success: false, message: 'Activity type and note are required' });
+        }
+
+        const fetchQuery = 'SELECT activities FROM public.automation_leads WHERE id = $1';
+        const fetchRes = await pool.query(fetchQuery, [id]);
+
+        if (fetchRes.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Lead not found' });
+        }
+
+        let activities = fetchRes.rows[0].activities;
+        if (!Array.isArray(activities)) {
+            activities = [];
+        }
+
+        const newActivity = {
+            timestamp: new Date().toISOString(),
+            type,
+            note
+        };
+
+        activities.push(newActivity);
+
+        const updateQuery = 'UPDATE public.automation_leads SET activities = $1 WHERE id = $2 RETURNING *';
+        const result = await pool.query(updateQuery, [JSON.stringify(activities), id]);
+
+        res.json({
+            success: true,
+            message: 'Activity log entry created',
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error adding activity log:', error);
+        res.status(500).json({ success: false, message: 'Failed to add activity log', error: error.message });
     }
 });
 
